@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Risk Quest — Reglamento UE 2024/1689</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ============ HERO ============ -->
+  <section id="hero" class="screen active">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="stars"></div>
+      <div class="blob blob-left"></div>
+      <div class="blob blob-right"></div>
+      <span class="deco deco-star deco-1">★</span>
+      <span class="deco deco-star deco-2">★</span>
+      <span class="deco deco-circle deco-3"></span>
+      <span class="deco deco-tetris deco-4">▟</span>
+      <span class="deco deco-tetris deco-5">▙</span>
+      <span class="deco deco-joystick">🕹️</span>
+      <span class="deco deco-gamepad">🎮</span>
+    </div>
+    <div class="hero-content">
+      <div class="badge-tag">▸ REGLAMENTO UE 2024/1689 ◂</div>
+      <h1 class="hero-title">AI&nbsp;RISK<br/><span class="accent">QUEST</span></h1>
+      <p class="hero-subtitle">Aprende a detectar si una IA es <strong>segura</strong>, <strong>regulada</strong> o <strong>prohibida</strong>.</p>
+      <button class="btn-primary big arcade" data-go="training">▶ PRESS START</button>
+      <p class="hero-tip blink">— insert coin to play —</p>
+
+      <!-- NEO, el personaje narrador (pixel art) -->
+      <div class="neo-hero">
+        <div class="neo-bubble">¡Hola! Soy <strong>NEO</strong>, el inspector IA.<br/>¿Listo/a para empezar?</div>
+        <div class="neo-sprite" id="neo-1"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ENTRENAMIENTO ============ -->
+  <section id="training" class="screen">
+    <header class="topbar">
+      <button class="btn-ghost" data-go="hero" aria-label="Volver al inicio">← Inicio</button>
+      <h2 class="topbar-title">Entrenamiento del inspector IA</h2>
+      <span class="topbar-step">Parte 1/2</span>
+    </header>
+
+    <div class="container">
+
+      <!-- Intro con NEO narrador -->
+      <div class="card intro-card fade-in neo-card">
+        <div class="neo-sprite neo-md" id="neo-2"></div>
+        <div class="neo-text">
+          <h3>¿Qué es el Reglamento de IA de la UE?</h3>
+          <p>
+            El <strong>Reglamento (UE) 2024/1689</strong> establece un marco jurídico con un
+            <strong>enfoque proporcional al riesgo</strong>: adapta el rigor de las normas a la
+            intensidad del posible daño a las personas, sus derechos y su seguridad.
+          </p>
+          <p>A más riesgo, más obligaciones — y algunas prácticas están directamente <strong>prohibidas</strong> por el Art. 5.</p>
+        </div>
+      </div>
+
+      <!-- Pirámide interactiva -->
+      <h3 class="section-title">Pirámide de riesgos</h3>
+      <p class="section-sub">Toca cada nivel para descubrir qué significa.</p>
+
+      <div class="pyramid-wrap">
+        <svg class="pyramid-3d" viewBox="0 0 600 500" xmlns="http://www.w3.org/2000/svg" role="list" aria-label="Pirámide 3D de niveles de riesgo">
+
+          <!-- ====== TIER 1 (base, riesgo mínimo) ====== -->
+          <g class="tier" data-level="1" tabindex="0" role="listitem" aria-label="Riesgo mínimo o nulo">
+            <!-- cara superior -->
+            <polygon class="face-top" points="90,380 510,380 545,360 125,360" />
+            <!-- cara lateral derecha -->
+            <polygon class="face-side" points="510,380 545,360 595,440 560,460" />
+            <!-- cara frontal -->
+            <polygon class="face-front" points="90,380 510,380 560,460 40,460" />
+            <text class="tier-label" x="300" y="425" text-anchor="middle">✅ Riesgo mínimo</text>
+          </g>
+
+          <!-- ====== TIER 2 (transparencia) ====== -->
+          <g class="tier" data-level="2" tabindex="0" role="listitem" aria-label="Riesgo de transparencia">
+            <polygon class="face-top"   points="140,280 460,280 495,260 175,260" />
+            <polygon class="face-side"  points="460,280 495,260 540,340 505,360" />
+            <polygon class="face-front" points="140,280 460,280 505,360 95,360" />
+            <text class="tier-label" x="300" y="325" text-anchor="middle">💬 Transparencia</text>
+          </g>
+
+          <!-- ====== TIER 3 (alto riesgo) ====== -->
+          <g class="tier" data-level="3" tabindex="0" role="listitem" aria-label="Alto riesgo">
+            <polygon class="face-top"   points="190,180 410,180 445,160 225,160" />
+            <polygon class="face-side"  points="410,180 445,160 490,240 455,260" />
+            <polygon class="face-front" points="190,180 410,180 455,260 145,260" />
+            <text class="tier-label" x="300" y="225" text-anchor="middle">⚠️ Alto riesgo</text>
+          </g>
+
+          <!-- ====== TIER 4 (apex, inaceptable) ====== -->
+          <g class="tier" data-level="4" tabindex="0" role="listitem" aria-label="Riesgo inaceptable">
+            <polygon class="face-side"  points="300,60 335,40 435,140 400,160" />
+            <polygon class="face-front" points="300,60 400,160 200,160" />
+            <text class="tier-label" x="300" y="135" text-anchor="middle">🚫 Inaceptable</text>
+          </g>
+
+        </svg>
+        <p class="pyramid-hint">Toca un nivel para descubrir qué significa →</p>
+      </div>
+
+      <!-- Tarjeta explicativa dinámica -->
+      <div id="level-card" class="level-card hidden" aria-live="polite"></div>
+
+      <!-- Mini ejemplos guiados -->
+      <h3 class="section-title">Mini ejemplos guiados</h3>
+      <p class="section-sub">Cuatro casos resueltos antes de jugar.</p>
+
+      <div class="examples-grid">
+        <article class="example level-1">
+          <div class="example-emoji">🎵</div>
+          <p class="example-text">Una app recomienda canciones según tus gustos.</p>
+          <span class="example-tag">Riesgo mínimo</span>
+        </article>
+        <article class="example level-2">
+          <div class="example-emoji">💬</div>
+          <p class="example-text">Un chatbot responde a clientes en una web.</p>
+          <span class="example-tag">Transparencia</span>
+        </article>
+        <article class="example level-3">
+          <div class="example-emoji">🧑‍💼</div>
+          <p class="example-text">Una IA decide si una persona pasa una entrevista de trabajo.</p>
+          <span class="example-tag">Alto riesgo</span>
+        </article>
+        <article class="example level-4">
+          <div class="example-emoji">📊</div>
+          <p class="example-text">Un sistema puntúa socialmente a los ciudadanos.</p>
+          <span class="example-tag">Inaceptable</span>
+        </article>
+      </div>
+
+      <div class="cta-row">
+        <button class="btn-primary big" data-go="game">Ya estoy preparado/a para jugar 🎮</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ JUEGO ============ -->
+  <section id="game" class="screen">
+    <header class="topbar">
+      <button class="btn-ghost" data-go="training">← Volver</button>
+      <h2 class="topbar-title">Misión: Clasifica la IA</h2>
+      <span class="topbar-step" id="game-step">1/8</span>
+    </header>
+
+    <div class="container game-container">
+
+      <!-- HUD: progreso + puntos + racha -->
+      <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        <div class="score-pill">⭐ <span id="score">0</span> pts</div>
+        <div class="streak-pill" id="streak-pill">🔥 x<span id="streak">0</span></div>
+      </div>
+
+      <!-- NEO acompañante en el juego -->
+      <div class="neo-game">
+        <div class="neo-sprite neo-sm" id="neo-game"></div>
+        <div class="neo-bubble neo-bubble-game" id="neo-bubble-game">¡Vamos allá! Léelo bien antes de responder.</div>
+      </div>
+
+      <!-- Tarjeta del caso -->
+      <div class="game-card" id="game-card">
+        <div class="case-emoji" id="case-emoji">🤖</div>
+        <h3 class="case-text" id="case-text">Cargando caso…</h3>
+        <div class="points-pop" id="points-pop">+10</div>
+      </div>
+
+      <!-- Botones de respuesta -->
+      <div class="answers-grid" id="answers-grid">
+        <button class="answer-btn level-1" data-answer="1">
+          <span class="answer-icon">✅</span> Riesgo mínimo
+        </button>
+        <button class="answer-btn level-2" data-answer="2">
+          <span class="answer-icon">💬</span> Transparencia
+        </button>
+        <button class="answer-btn level-3" data-answer="3">
+          <span class="answer-icon">⚠️</span> Alto riesgo
+        </button>
+        <button class="answer-btn level-4" data-answer="4">
+          <span class="answer-icon">🚫</span> Inaceptable
+        </button>
+      </div>
+
+      <!-- Feedback inmediato -->
+      <div id="feedback" class="feedback hidden" aria-live="polite"></div>
+
+      <button id="next-btn" class="btn-primary hidden">Siguiente caso →</button>
+
+    </div>
+  </section>
+
+  <!-- ============ RESULTADO FINAL ============ -->
+  <section id="result" class="screen">
+    <div class="container result-container">
+      <div class="result-card fade-in">
+        <div class="neo-result-wrap">
+          <div class="neo-sprite neo-lg" id="neo-3"></div>
+          <div class="result-emoji-badge" id="result-emoji">🏆</div>
+        </div>
+        <h2 id="result-title">¡Misión completada!</h2>
+        <p class="result-score">Puntuación: <span id="final-score">0</span> / 80</p>
+        <div class="result-badge" id="result-badge">Aprendiz IA</div>
+        <p id="result-message" class="result-message"></p>
+
+        <div class="result-actions">
+          <button class="btn-primary" id="play-again">Jugar otra vez 🔁</button>
+          <button class="btn-ghost" data-go="training">Repasar contenido</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
